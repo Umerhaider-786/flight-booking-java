@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Book a Flight</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/validation.js"></script>
+</head>
+<body>
+<div class="form-container">
+    <h1>Book a Flight</h1>
+
+    <form th:action="@{/book-flight}" method="post" onsubmit="return validateForm()">
+
+        <!-- Trip Type -->
+        <div class="form-group">
+            <label>Trip Type</label>
+            <div class="radio-group">
+                <input type="radio" id="roundTrip" name="tripType" value="Round Trip" required>
+                <label for="roundTrip">Round Trip</label>
+                <input type="radio" id="oneWay" name="tripType" value="One Way Trip">
+                <label for="oneWay">One Way Trip</label>
+            </div>
+        </div>
+
+        <!-- Flight Info -->
+        <div class="form-group two-column">
+            <div>
+                <label for="fromCity">From</label>
+                <select id="fromCity" name="departureCity" required>
+                    <option value="">Please Select</option>
+                    <option>Toronto</option>
+                    <option>New York</option>
+                    <option>Paris</option>
+                    <option>London</option>
+                    <option>Amsterdam</option>
+                </select>
+            </div>
+            <div>
+                <label for="toCity">To</label>
+                <select id="toCity" name="destinationCity" required>
+                    <option value="">Please Select</option>
+                    <option>Toronto</option>
+                    <option>New York</option>
+                    <option>Paris</option>
+                    <option>London</option>
+                    <option>Amsterdam</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group two-column">
+            <div>
+                <label for="airline">Airline</label>
+                <select id="airline" name="airline" required>
+                    <option value="">Please Select</option>
+                    <option>Air Canada</option>
+                    <option>Delta Airlines</option>
+                    <option>British Airways</option>
+                    <option>KLM</option>
+                    <option>Emirates</option>
+                </select>
+            </div>
+            <div>
+                <label for="departureDate">Departure</label>
+                <input type="date" id="departureDate" name="departureDate" value="2025-09-11" required>
+            </div>
+        </div>
+
+        <div class="form-group two-column">
+            <div>
+                <label for="returnDate">Return</label>
+                <input type="date" id="returnDate" name="returnDate" value="2025-09-11">
+            </div>
+            <div>
+                <label for="adults">Adults (+16)</label>
+                <input type="number" id="adults" name="adults" min="1" max="10" placeholder="ex: 2" required>
+            </div>
+        </div>
+
+        <!-- Traveler Data -->
+        <h2>Traveler Data</h2>
+
+        <div class="form-group">
+            <label>Name</label>
+            <div class="name-fields">
+                <select id="prefix" name="prefix" required>
+                    <option>Mr.</option>
+                    <option>Mrs.</option>
+                    <option>Miss</option>
+                    <option>Dr.</option>
+                </select>
+                <input type="text" name="firstName" placeholder="First Name" required>
+                <input type="text" name="middleName" placeholder="Middle Name">
+                <input type="text" name="lastName" placeholder="Last Name" required>
+            </div>
+        </div>
+
+        <div class="form-group two-column">
+            <div>
+                <label for="passportNo">Passport No.</label>
+                <input type="text" id="passportNo" name="passportNo" required>
+            </div>
+            <div>
+                <label for="nationality">Nationality</label>
+                <select id="nationality" name="nationality" required>
+                    <option value="">Please Select</option>
+                    <option>Canadian</option>
+                    <option>American</option>
+                    <option>French</option>
+                    <option>British</option>
+                    <option>Dutch</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group two-column">
+            <div>
+                <label>Expiry Date</label>
+                <input type="date" name="expiryDate" value="2025-09-11" required>
+            </div>
+            <div>
+                <label>Issue Date</label>
+                <input type="date" name="issueDate" value="2025-09-11" required>
+            </div>
+        </div>
+
+        <div class="form-group two-column">
+            <div>
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="(000) 000-0000" pattern="\(\d{3}\) \d{3}-\d{4}" required>
+            </div>
+            <div>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="example@example.com" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="confirmEmail">Reconfirm E-mail</label>
+            <input type="email" id="confirmEmail" name="confirmEmail" placeholder="example@example.com" required>
+        </div>
+
+        <h3>Address</h3>
+
+        <div class="form-group">
+            <label for="street1">Street Address</label>
+            <input type="text" id="street1" name="street1" required>
+        </div>
+
+        <div class="form-group">
+            <label for="street2">Street Address Line 2</label>
+            <input type="text" id="street2" name="street2">
+        </div>
+		
+		<div class="form-group two-column">
+		            <div>
+						<label for="city">City</label>
+						            <input type="text" id="city" name="city" required>
+		            </div>
+		            <div>
+						<label for="state">Province/State</label>
+						            <input type="text" id="state" name="state" required>
+		            </div>
+		        </div>
+
+
+        <div class="form-group two-column">
+            <div>
+                <label for="zip">Zip Code</label>
+                <input type="text" id="zip" name="zip" required>
+            </div>
+            <div>
+                <label for="country">Country</label>
+                <select id="country" name="country" required>
+                    <option>Please Select</option>
+                    <option>USA</option>
+                    <option>Canada</option>
+                    <option>Japan</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="form-buttons">
+            <button type="submit" class="btn-submit">Submit</button>
+            <button type="reset" class="btn-clear">Clear Form</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

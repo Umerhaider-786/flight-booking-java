@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Booking Confirmation</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="form-container-booking">
+    <h1>
+        <strong>Welcome </strong>
+        <span th:text="${booking.firstName} ?: 'John'"></span>
+        <span th:if="${booking.middleName != null and booking.middleName != ''}"
+              th:text="' ' + ${booking.middleName}"></span>
+        <span th:text="${booking.lastName} ?: 'Joe'"></span>
+    </h1>
+    
+    <p>Your Booking Details are as follows:</p>
+    <ul class="booking-details">
+        <li><span class="detail-label">Phone Number:</span> <span th:text="${booking.phone}"></span></li>
+        <li><span class="detail-label">Email Address:</span> <span th:text="${booking.email}"></span></li>
+        <li>
+            <span class="detail-label">Address:</span>
+            <span th:text="${booking.street1}"></span>
+            <span th:if="${booking.street2 != null and booking.street2 != ''}"
+                  th:text="' ' + ${booking.street2}"></span>,
+            <span th:text="${booking.city}"></span>,
+            <span th:text="${booking.state}"></span>
+            <span th:text="${booking.zip}"></span>,
+            <span th:text="${booking.country}"></span>
+        </li>
+        <li><span class="detail-label">Passport No:</span> <span th:text="${booking.passportNo}"></span></li>
+        <li><span class="detail-label">Nationality:</span> <span th:text="${booking.nationality}"></span></li>
+        <li><span class="detail-label">Expiry Date:</span> <span th:text="${booking.expiryDate}"></span></li>
+        <li><span class="detail-label">Issue Date:</span> <span th:text="${booking.issueDate}"></span></li>
+	</ul>
+	<ul class="booking-details2">
+        <li><span class="detail-label">Trip Type:</span> <span th:text="${booking.tripType}"></span></li>
+        <li><span class="detail-label">From:</span> <span th:text="${booking.departureCity}"></span></li>
+        <li><span class="detail-label">To:</span> <span th:text="${booking.destinationCity}"></span></li>
+        <li><span class="detail-label">Airline:</span> <span th:text="${booking.airline}"></span></li>
+        <li><span class="detail-label">Departure:</span> <span th:text="${booking.departureDate}"></span></li>
+        <li><span class="detail-label">Return:</span> <span th:text="${booking.returnDate}"></span></li>
+        <li><span class="detail-label">Adults:</span> <span th:text="${booking.adults}"></span></li>
+        <li><span class="detail-label">Price:</span> $<span th:text="${booking.price}"></span></li>
+	</ul>
+    <p class="confirmation-message">Your online booking completed!</p>
+    <p class="final-message">Bon voyage!! Fly safe and a great time!!!!</p>
+</div>
+</body>
+</html>
